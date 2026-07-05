@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anees Fatima Basra | Professional Portfolio</title>
+  <meta name="description" content="Portfolio of Anees Fatima Basra, UI/UX designer, frontend and PHP developer, author, and speaker.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#080b12;
+      --bg-2:#0d1220;
+      --panel:#111827;
+      --panel-2:#151f32;
+      --text:#f8fafc;
+      --muted:#9aa7bd;
+      --line:rgba(255,255,255,.11);
+      --brand:#22d3ee;
+      --brand-2:#f59e0b;
+      --rose:#fb7185;
+      --green:#34d399;
+      --shadow:0 26px 80px rgba(0,0,0,.42);
+      --radius:8px;
+      --font:Inter, Arial, sans-serif;
+      --display:"Playfair Display", Georgia, serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        linear-gradient(120deg, rgba(34,211,238,.10), transparent 34%),
+        linear-gradient(240deg, rgba(245,158,11,.10), transparent 36%),
+        var(--bg);
+      color:var(--text);
+      font-family:var(--font);
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.72), transparent 78%);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1160px, calc(100% - 40px));margin:0 auto}
+    .skip{position:absolute;left:-999px;top:12px;background:var(--brand);color:#06111b;padding:10px 14px;border-radius:6px;z-index:100}
+    .skip:focus{left:12px}
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid var(--line);
+      background:rgba(8,11,18,.78);
+      backdrop-filter:blur(18px);
+    }
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .mark{
+      width:44px;height:44px;border:1px solid var(--line);border-radius:8px;
+      display:grid;place-items:center;background:linear-gradient(145deg, rgba(34,211,238,.16), rgba(245,158,11,.14));
+      box-shadow:0 10px 34px rgba(34,211,238,.09);
+      flex:none;
+    }
+    .brand strong{display:block;font-weight:800;letter-spacing:.01em}
+    .brand span{display:block;color:var(--muted);font-size:12px;white-space:nowrap}
+    .nav-links{display:flex;align-items:center;gap:22px}
+    .nav-links a{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .nav-links a:hover{color:var(--text)}
+    .nav-cv{
+      padding:10px 14px;border:1px solid rgba(34,211,238,.45);border-radius:6px;color:var(--text)!important;background:rgba(34,211,238,.10)
+    }
+    .menu-btn{display:none;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:6px;width:42px;height:42px}
+    main{position:relative;z-index:1}
+    .hero{min-height:calc(100vh - 76px);display:grid;align-items:center;padding:66px 0 84px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--brand);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.13em}
+    .eyebrow::before{content:"";width:32px;height:2px;background:var(--brand)}
+    h1{font-family:var(--display);font-size:clamp(46px, 7vw, 86px);line-height:.96;margin:20px 0 20px;letter-spacing:0}
+    h1 span{color:var(--brand-2)}
+    .role{font-size:clamp(17px, 2vw, 22px);font-weight:700;color:#dbe7f7;margin-bottom:18px}
+    .lede{color:var(--muted);max-width:660px;font-size:17px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+    .btn{
+      min-height:48px;padding:13px 18px;border-radius:7px;border:1px solid var(--line);
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;transition:.22s ease;
+    }
+    .btn svg{width:18px;height:18px}
+    .btn-primary{background:var(--brand);border-color:var(--brand);color:#06111b}
+    .btn-secondary{background:rgba(255,255,255,.04)}
+    .btn:hover{transform:translateY(-3px)}
+    .socials{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted)}
+    .icon-link{width:42px;height:42px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.035)}
+    .icon-link svg{width:18px;height:18px}
+    .profile-panel{position:relative}
+    .profile-card{
+      border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg, rgba(21,31,50,.96), rgba(10,15,25,.96));
+      box-shadow:var(--shadow);overflow:hidden;
+    }
+    .photo{
+      aspect-ratio:1/1;
+      background:
+        linear-gradient(150deg, rgba(34,211,238,.14), rgba(245,158,11,.11)),
+        var(--panel);
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .avatar-fallback{
+      width:76%;aspect-ratio:1/1;border:1px solid rgba(255,255,255,.14);border-radius:8px;
+      display:grid;place-items:center;text-align:center;padding:28px;background:rgba(255,255,255,.035)
+    }
+    .avatar-fallback strong{font-family:var(--display);font-size:64px}
+    .avatar-fallback span{color:var(--muted);font-size:13px}
+    .profile-info{padding:24px}
+    .profile-info h2{margin:0;font-size:24px}
+    .profile-info p{margin:8px 0 18px;color:var(--muted)}
+    .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .mini-stats div{border:1px solid var(--line);border-radius:7px;padding:12px;background:rgba(255,255,255,.035)}
+    .mini-stats strong{display:block;color:var(--brand-2);font-size:22px;line-height:1}
+    .mini-stats span{font-size:12px;color:var(--muted)}
+    section{padding:88px 0;border-top:1px solid rgba(255,255,255,.06)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:36px}
+    .kicker{color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:12px}
+    h2.section-title{font-family:var(--display);font-size:clamp(34px,4vw,52px);line-height:1;margin:10px 0 0}
+    .section-head p{max-width:470px;color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:28px}
+    .about-card,.service,.timeline-item,.voice-card,.contact-card{
+      border:1px solid var(--line);border-radius:var(--radius);background:rgba(17,24,39,.76);box-shadow:0 16px 48px rgba(0,0,0,.18)
+    }
+    .about-card{padding:26px}
+    .about-card strong{font-size:42px;color:var(--brand-2);line-height:1}
+    .about-copy{padding:4px 0}
+    .about-copy p{font-size:18px;color:#d6dfed;margin:0 0 18px}
+    .about-copy p+p{color:var(--muted);font-size:16px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{padding:24px;transition:.22s ease}
+    .service:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.42)}
+    .service svg{width:30px;height:30px;color:var(--brand);margin-bottom:16px}
+    .service h3{margin:0 0 8px;font-size:20px}
+    .service p{color:var(--muted);margin:0}
+    .timeline{display:grid;gap:16px}
+    .timeline-item{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:24px}
+    .num{color:var(--brand-2);font-weight:900;font-size:34px;line-height:1}
+    .timeline-item h3{margin:0 0 6px;font-size:22px}
+    .tag{display:block;color:var(--rose);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+    .timeline-item p{color:var(--muted);margin:0 0 14px}
+    .pills{display:flex;flex-wrap:wrap;gap:9px}
+    .pills span{border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:#dce8f8;background:rgba(255,255,255,.035);font-size:13px;font-weight:700}
+    .voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .voice-card{padding:28px;background:linear-gradient(150deg, rgba(17,24,39,.86), rgba(21,31,50,.86))}
+    .voice-card h3{font-family:var(--display);font-size:28px;margin:10px 0}
+    .voice-card p{color:var(--muted);margin:0}
+    .contact-card{padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(145deg, rgba(34,211,238,.11), rgba(245,158,11,.08)), rgba(17,24,39,.8)}
+    .contact-card h2{font-family:var(--display);font-size:42px;line-height:1;margin:0 0 12px}
+    .contact-card p{color:var(--muted);margin:0}
+    .contact-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contact-links a{border:1px solid var(--line);border-radius:7px;padding:14px;background:rgba(255,255,255,.045);font-weight:800;text-align:center}
+    footer{padding:30px 0;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
+    .footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease, transform .55s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (max-width:900px){
+      .hero-grid,.about-grid,.contact-card{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr 1fr}
+      .section-head{display:block}
+      .section-head p{margin-top:14px}
+      .profile-panel{max-width:520px}
+    }
+    @media (max-width:720px){
+      .wrap{width:min(100% - 28px, 1160px)}
+      .nav{height:68px}
+      .brand span{display:none}
+      .menu-btn{display:grid;place-items:center}
+      .nav-links{
+        position:absolute;left:14px;right:14px;top:78px;padding:14px;border:1px solid var(--line);border-radius:8px;
+        background:#0b101b;display:none;flex-direction:column;align-items:stretch;gap:4px;box-shadow:var(--shadow)
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px;border-radius:6px}
+      .nav-links a:hover{background:rgba(255,255,255,.05)}
+      .hero{min-height:auto;padding:48px 0 66px}
+      h1{font-size:44px}
+      .services,.voice-grid,.contact-links{grid-template-columns:1fr}
+      .timeline-item{grid-template-columns:1fr}
+      .mini-stats{grid-template-columns:1fr}
+      section{padding:66px 0}
+      .contact-card h2{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap nav" aria-label="Primary navigation">
+      <a class="brand" href="#main" aria-label="Anees Fatima Basra portfolio home">
+        <span class="mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 6-8 12L4 9l8-6Z" stroke="#22d3ee" stroke-width="1.5"/><path d="M8 12l-3 3 3 3M16 12l3 3-3 3" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>
+          <strong>Anees Fatima Basra</strong>
+          <span>Design | Code | Words</span>
+        </span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#voice">Voice</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="Anees-Fatima-Basra-CV.html" download>Download CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Available for design and web projects</span>
+          <h1>Anees Fatima <span>Basra</span></h1>
+          <div class="role">UI/UX Designer | Frontend & PHP Developer | Author & Speaker</div>
+          <p class="lede">I design clean interfaces, build practical web experiences, and tell thoughtful stories through writing and speaking. My work blends usability, frontend craft, PHP/MySQL logic, and Canva design for real people and real business needs.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              View Work
+            </a>
+            <a class="btn btn-secondary" href="Anees-Fatima-Basra-CV.html" download>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download CV
+            </a>
+            <a class="btn btn-secondary" href="#contact">Hire Me</a>
+          </div>
+          <div class="socials" aria-label="Social links">
+            <span>Connect:</span>
+            <a class="icon-link" href="https://wa.me/923112976863" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 11.7a8 8 0 0 1-11.9 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 8.8c.3 3 2.1 4.9 5.2 5.6l1.3-1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </a>
+            <a class="icon-link" href="https://instagram.com/fa_alif__2019" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>
+            </a>
+            <a class="icon-link" href="mailto:anees26019@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m5 8 7 5 7-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <aside class="profile-panel reveal" aria-label="Profile summary">
+          <div class="profile-card">
+            <div class="photo">
+              <img src="anees-photo.png" alt="Anees Fatima Basra" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+              <div class="avatar-fallback" style="display:none">
+                <div>
+                  <strong>AFB</strong>
+                  <span>Place your photo as anees-photo.png in this folder</span>
+                </div>
+              </div>
+            </div>
+            <div class="profile-info">
+              <h2>Creative web portfolio</h2>
+              <p>Karachi based computer science student building interfaces, full-stack web projects, visual designs, and written ideas.</p>
+              <div class="mini-stats">
+                <div><strong>05</strong><span>Skill areas</span></div>
+                <div><strong>08</strong><span>Semester FYP</span></div>
+                <div><strong>24/7</strong><span>Learning mode</span></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">About</span>
+            <h2 class="section-title">A portfolio built for trust.</h2>
+          </div>
+          <p>Clear skills, real project experience, and a professional dark visual style for client-facing presentation.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <strong>"</strong>
+            <p>I believe good work should be useful, beautiful, and easy for people to understand.</p>
+          </div>
+          <div class="about-copy reveal">
+            <p>I'm a computer science student who thinks in wireframes and writes in stories. Somewhere between a UI design brief and a line of PHP, I found the kind of work that feels like play.</p>
+            <p>My learning path includes a nature-inspired UI design project, heuristic evaluation of a university website, a full-stack final year project, a NAVTTC CIT diploma with Laravel exposure, Harvard edX Python learning, and self-taught practice through YouTube. I also design logos, presentations, and wedding cards in Canva.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Services</span>
+            <h2 class="section-title">What I can create.</h2>
+          </div>
+          <p>Focused services for customers who need a clean online presence, practical web work, or creative design support.</p>
+        </div>
+        <div class="services">
+          <article class="service reveal">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v12H4zM8 21h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>UI/UX Design</h3>
+            <p>Website layouts, wireframes, visual hierarchy, usability review, and interface polish.</p>
+          </article>
+          <article class="service reveal">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Web Development</h3>
+            <p>Responsive HTML, CSS, JavaScript, PHP, MySQL, and XAMPP based project builds.</p>
+          </article>
+          <article class="service reveal">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.7l6.2-.9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <h3>Creative Design</h3>
+            <p>Canva logos, presentation decks, wedding cards, and personal brand visuals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Experience</span>
+            <h2 class="section-title">Project chapters.</h2>
+          </div>
+          <p>Presented like a client-friendly timeline so visitors quickly understand capability and growth.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="num">01</div>
+            <div>
+              <span class="tag">UI/UX | Semester 4 & 6</span>
+              <h3>Designing with intention</h3>
+              <p>Designed a nature-inspired website and completed a heuristic evaluation of Asian University's official website with usability-focused recommendations.</p>
+              <div class="pills"><span>UI Design</span><span>Wireframing</span><span>Heuristic Evaluation</span><span>Usability</span></div>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="num">02</div>
+            <div>
+              <span class="tag">Final Year Project | Semester 8</span>
+              <h3>From design file to working app</h3>
+              <p>Built a complete web application using HTML, CSS, JavaScript, PHP, and MySQL through XAMPP.</p>
+              <div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="num">03</div>
+            <div>
+              <span class="tag">Diploma & Online Learning</span>
+              <h3>Learning beyond the classroom</h3>
+              <p>Completed NAVTTC CIT diploma with Laravel exposure, a Python certificate from Harvard via edX, and continued self-learning through YouTube.</p>
+              <div class="pills"><span>NAVTTC CIT</span><span>Laravel</span><span>Python</span><span>Self Learning</span></div>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="num">04</div>
+            <div>
+              <span class="tag">Canva Design</span>
+              <h3>Designing for real people</h3>
+              <p>Created logos, presentation designs, and wedding card designs for personal brands, events, and everyday client needs.</p>
+              <div class="pills"><span>Logo Design</span><span>Presentations</span><span>Wedding Cards</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="voice">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Words & Voice</span>
+            <h2 class="section-title">Beyond the screen.</h2>
+          </div>
+          <p>Writing and speaking add personality to the portfolio and make the profile more memorable.</p>
+        </div>
+        <div class="voice-grid">
+          <article class="voice-card reveal">
+            <span class="kicker">Currently Writing</span>
+            <h3>The Mysterious Thoughts</h3>
+            <p>A first book taking shape one chapter at a time, built from thoughts, questions, and quiet observations.</p>
+          </article>
+          <article class="voice-card reveal">
+            <span class="kicker">Speaking</span>
+            <h3>Motivational Speaker</h3>
+            <p>I speak about starting before you feel ready, learning in public, and building a career from curiosity.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <div>
+            <span class="kicker">Let's Talk</span>
+            <h2>Ready for a project, event, or collaboration?</h2>
+            <p>Contact me directly or download my CV for a quick professional overview.</p>
+          </div>
+          <div class="contact-links">
+            <a href="https://wa.me/923112976863" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="mailto:anees26019@gmail.com">Email</a>
+            <a href="https://instagram.com/fa_alif__2019" target="_blank" rel="noopener">Instagram</a>
+            <a href="Anees-Fatima-Basra-CV.html" download>Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 Anees Fatima Basra. All rights reserved.</span>
+      <span>Professional dark portfolio | Responsive design</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.querySelector("#navLinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
